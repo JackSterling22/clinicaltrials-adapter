@@ -55,6 +55,22 @@ Pure helpers (`buildSearchUrl`, `normalizeStudy`, `parseAgeYears`,
 network access. `searchTrials`/`getTrial` accept an optional `fetch`
 implementation for tests.
 
+## Tests
+
+13 deterministic tests, no network, no dependencies:
+
+```sh
+node --test
+```
+
+They cover age parsing, distance, search-URL building (including the
+ZIP-digits-in-location zero-result trap), study normalization, and the
+pre-screen verdicts — including the rule that full eligibility is always
+`needs-confirmation`, never a bare "you qualify".
+
+Live demo: [TrialBridge](https://jacksterling22.github.io/trialbridge/)
+(zero key; click an example search).
+
 ## Safety
 
 This adapter does information screening only. It does not determine whether
